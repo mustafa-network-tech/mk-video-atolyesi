@@ -1,0 +1,21 @@
+{
+  "name": "mavi-kadraj",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/run.cjs",
+    "test:workflow": "node tests/workflow.cjs",
+    "test:export": "node tests/export.cjs",
+    "test:styles": "node tests/styles.cjs",
+    "test:save": "node tests/save.cjs",
+    "test:texts": "node tests/texts.cjs",
+    "test:clipboard": "node tests/clipboard.cjs",
+    "test:looks": "node tests/looks.cjs",
+    "test:voice": "node tests/voice.cjs",
+    "test:long": "node tests/long.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}

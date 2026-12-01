@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çanakkale Ormanlarında Sonbahar | Bir Fotoğrafçının Gözünden</title>
+<style>
+  :root{
+    --bg:#12161b; --panel:#1a2028; --panel2:#222a34; --line:#2e3844;
+    --ink:#e8ecf1; --mute:#93a0b0; --accent:#4f9bd9; --accent2:#e0913a; --danger:#d9654f;
+    --c0:#4f9bd9; --c1:#5fae7a; --c2:#d9a441; --c3:#c9713f; --c4:#9a7fd1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+  header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+  header.top h1{font:600 17px/1.2 Georgia,"Times New Roman",serif;margin:0;letter-spacing:.2px}
+  header.top h1 small{font:400 13px "Segoe UI",sans-serif;color:var(--mute);margin-left:8px}
+  header.top .total{margin-left:auto;color:var(--mute)}
+  header.top .total b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+  .app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+  @media (max-width:1100px){.app{grid-template-columns:1fr}}
+  .player{position:sticky;top:12px}
+  @media (max-width:1100px){.player{position:static}}
+
+  /* ---------- Sahne ---------- */
+  #stageWrap{background:#000;border-radius:8px;overflow:hidden}
+  #stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;container-type:inline-size;user-select:none}
+  #stageWrap:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0;cursor:none}
+  #stageWrap:fullscreen #stage{width:min(100vw,177.778vh)}
+  #media{position:absolute;inset:0}
+  .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform,opacity;pointer-events:none}
+  #shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));opacity:0;pointer-events:none;z-index:5}
+  #caption{position:absolute;z-index:6;opacity:0;color:#fff;pointer-events:none;text-shadow:0 .15cqw .9cqw rgba(0,0,0,.65)}
+  #caption.alt{left:6cqw;right:22cqw;bottom:6.5cqw;font:400 2.25cqw/1.4 Georgia,"Times New Roman",serif}
+  #caption.baslik{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8cqw;font-family:Georgia,"Times New Roman",serif}
+  #caption.baslik .l1{font-size:4.7cqw;line-height:1.2;letter-spacing:.02em}
+  #caption.baslik .l2{font-size:2.2cqw;margin-top:1.6cqw;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+  #outro{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;color:#fff;
+    background:linear-gradient(155deg,rgba(18,58,112,.60),rgba(38,112,150,.46) 55%,rgba(196,124,52,.34));
+    -webkit-backdrop-filter:blur(.35cqw);backdrop-filter:blur(.35cqw)}
+  #outro .o-in{display:flex;flex-direction:column;align-items:center;width:64cqw;text-shadow:0 .15cqw .8cqw rgba(0,0,0,.4)}
+  #outro .cam{width:9cqw;height:9cqw;filter:drop-shadow(0 .2cqw .6cqw rgba(0,0,0,.35))}
+  #outro .brand{font:400 6.6cqw/1.25 "Segoe Script","Lucida Handwriting","Brush Script MT","Ink Free",cursive;margin-top:.6cqw}
+  #outro .rule{width:100%;height:1px;background:rgba(255,255,255,.45);margin:2.4cqw 0 2cqw}
+  #outro .links{display:flex;justify-content:space-between;width:100%;font-size:2.05cqw;letter-spacing:.06em}
+  #outro .link-c{margin-top:1.8cqw;font-size:2.05cqw;letter-spacing:.06em}
+  #black{position:absolute;inset:0;background:#000;opacity:0;z-index:9;pointer-events:none}
+
+  /* ---------- Kontroller ---------- */
+  .controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-top:10px;padding:10px 12px}
+  .c-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button,.btn{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  button:hover,.btn:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#06131f;font-weight:600;min-width:104px;justify-content:center}
+  .time{font-variant-numeric:tabular-nums;color:var(--mute)} .time b{color:var(--ink)}
+  .spacer{flex:1}
+  #tl{position:relative;height:30px;margin-top:10px;border-radius:5px;overflow:hidden;display:flex;background:#0c0f13;cursor:pointer;touch-action:none}
+  #tl .seg{height:100%;font-size:11px;line-height:30px;padding:0 6px;color:#0b1016;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;pointer-events:none}
+  #tl .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35);pointer-events:none}
+  #tl .out{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px);pointer-events:none}
+  #tl .head{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+  .hint{color:var(--mute);font-size:12px;margin-top:8px}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px;font:12px Consolas,monospace}
+
+  .audio{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-top:10px;padding:10px 12px}
+  .audio h3,.editor h2{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+  .a-row{display:grid;grid-template-columns:118px auto minmax(0,1fr) 150px 42px;gap:10px;align-items:center;padding:5px 0}
+  .a-row .nm{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .a-row output{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .x{padding:2px 7px;color:var(--mute)}
+  .x:hover{color:var(--danger);border-color:var(--danger)}
+
+  /* ---------- Düzenleyici ---------- */
+  .ed-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .ed-top h2{margin:0}
+  .sec{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}
+  .sec-h{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .sec-h .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .sec-name{flex:1;min-width:140px;background:transparent;border:1px solid transparent;border-radius:5px;color:var(--ink);font:600 15px Georgia,serif;padding:3px 6px}
+  .sec-name:hover,.sec-name:focus{border-color:var(--line);outline:none;background:var(--panel2)}
+  .sec-d{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .empty{padding:14px;color:var(--mute);font-size:13px}
+  .row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row.now{background:rgba(79,155,217,.10);box-shadow:inset 3px 0 0 var(--accent)}
+  .thumb{padding:0;width:112px;height:63px;overflow:hidden;border-radius:5px;background:#000;display:block;position:relative}
+  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .thumb .no{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.65);border-radius:3px;padding:0 5px;font-size:11px}
+  textarea,input[type=number],select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:5px 7px}
+  textarea{width:100%;resize:vertical;min-height:44px}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent)}
+  input[type=number]{width:68px}
+  .opts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute)}
+  .opts select{padding:4px 5px;font-size:12px}
+  .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+  .side{display:grid;grid-template-columns:auto auto;gap:4px;align-content:start}
+  .side button,.side .btn{padding:3px 8px;justify-content:center}
+  .note{color:var(--mute);font-size:12px;margin:4px 2px 14px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Çanakkale Ormanlarında Sonbahar <small>Bir Fotoğrafçının Gözünden</small></h1>
+  <div class="total">Toplam süre <b id="totalTxt">00:00</b> <span id="targetTxt"></span></div>
+</header>
+
+<main class="app">
+  <section class="player">
+    <div id="stageWrap">
+      <div id="stage" title="Tıkla: oynat / duraklat · Çift tıkla: tam ekran">
+        <div id="media"></div>
+        <div id="shade"></div>
+        <div id="caption"></div>
+        <div id="outro">
+          <div class="o-in">
+            <svg class="cam o1" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 18l4.5-7h13L43 18"/>
+              <rect x="6" y="18" width="52" height="34" rx="6"/>
+              <circle cx="32" cy="35" r="10.5"/>
+              <circle cx="32" cy="35" r="4.5"/>
+              <circle cx="49.5" cy="26" r="1.4" fill="#fff"/>
+            </svg>
+            <div class="brand o2">Mavi Kadraj</div>
+            <div class="rule o3"></div>
+            <div class="links o3"><span>mustafaoner.net</span><span>mk-digitalsystems.com</span></div>
+            <div class="link-c o4">mavikadraj.com.tr</div>
+          </div>
+        </div>
+        <div id="black"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="c-row">
+        <button id="playBtn" class="primary">▶ Oynat</button>
+        <span class="time"><b id="curTxt">00:00</b> / <span id="durTxt">00:00</span></span>
+        <span class="time" id="whereTxt"></span>
+        <span class="spacer"></span>
+        <button id="fsBtn" title="Sahneyi tam ekran aç (F)">⛶ Tam ekran</button>
+        <button id="recBtn" title="Tam ekrana geçer, başa sarar ve 3 saniye sonra oynatır">● Kayıt için baştan oynat</button>
+      </div>
+      <div id="tl" title="Zaman çizelgesi: tıkla veya sürükle"></div>
+      <div class="hint"><kbd>Boşluk</kbd> oynat/duraklat · <kbd>←</kbd> <kbd>→</kbd> 5 sn geri/ileri · <kbd>F</kbd> tam ekran · Tam ekranda yalnızca görüntü alanı görünür; düğmeler ve imleç gizlenir. Taralı alan: kapanış (son 10 sn).</div>
+    </div>
+
+    <div class="audio">
+      <h3>Ses</h3>
+      <div class="a-row">
+        <span>Anlatım</span>
+        <label class="btn"><input type="file" id="narFile" accept="audio/*" hidden>Dosya seç</label>
+        <span class="nm" id="narName">Dosya yok</span>
+        <input type="range" id="narVol" min="0" max="100" step="1">
+        <output id="narOut"></output>
+      </div>
+      <div class="a-row">
+        <span>Ortam sesi</span>
+        <label class="btn"><input type="file" id="ambFile" accept="audio/*" hidden>Dosya seç</label>
+        <span class="nm" id="ambName">Dosya yok</span>
+        <input type="range" id="ambVol" min="0" max="100" step="1">
+        <output id="ambOut"></output>
+      </div>
+      <div class="c-row" style="margin-top:6px;font-size:12px;color:var(--mute)">
+        <label><input type="checkbox" id="ambLoop"> Ortam sesi film boyunca tekrarlansın</label>
+        <span class="spacer"></span>
+        <button class="x" id="narDel">Anlatımı kaldır</button>
+        <button class="x" id="ambDel">Ortam sesini kaldır</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="editor">
+    <div class="ed-top">
+      <h2>Bölümler ve sahneler</h2>
+      <span class="spacer"></span>
+      <button id="clearSamples">Örnek sahneleri kaldır</button>
+      <button id="resetBtn" class="x">Örnek projeye dön</button>
+    </div>
+    <div class="note">Dosyalar yalnızca bu tarayıcıda işlenir ve saklanır; hiçbir yere yüklenmez. Yazı kutusu boş bırakılan sahne yazısız oynar.</div>
+    <div id="secs"></div>
+  </section>
+</main>
+
+<audio id="nar" preload="auto"></audio>
+<audio id="amb" preload="auto"></audio>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+const FADE = 1.5;        // sahneler arası yumuşak geçiş (sn)
+const OUTRO = 10;        // kapanış süresi (sn)
+const ZOOM = 0.10;       // fotoğraflarda toplam yakınlaşma oranı
+const TARGET = 420;      // hedef süre (sn)
+const COLORS = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const ORIGINS = ['50% 50%','32% 42%','68% 58%','40% 62%','62% 38%'];
+
+const SECTION_NAMES = ['Açılış','Ormana Giriş','Yere Yakın Bir Dünya','Bir Kare Nasıl Çıktı?','Son Kare'];
+// [süre, ekran yazısı, stil] — örnek metinler, kendi anlatımınla değiştir
+const SAMPLES = [
+  [[10,'Çanakkale Ormanlarında Sonbahar\nBir Fotoğrafçının Gözünden','baslik'],[8,''],[12,'Kasım başı. Orman, yılın en sessiz ve en renkli günlerinde.'],[10,'']],
+  [[20,'Patika, ilk yüz metrede şehri geride bırakıyor.'],[18,''],[22,'Işık, yaprakların arasından en çok sabahın erken saatlerinde süzülüyor.'],[20,''],[20,'Acele etmeden yürümek: iyi karelerin çoğu yolun kenarında bekliyor.']],
+  [[20,'Eğilince başka bir orman başlıyor.'],[20,''],[18,'Yosun, mantar, çiy… Her biri birkaç santimetrelik bir sahne.'],[22,''],[20,'Yakın çekimde en büyük yardımcı sabır — ve rüzgârsız bir an.']],
+  [[22,'Bir Kare Nasıl Çıktı?','baslik'],[22,'Önce kadraj: öndeki dal, arkadaki ışık.'],[24,''],[20,'Düşük ISO, kısık diyafram, üçayak. Gerisi beklemek.'],[22,'Ve ışık nihayet yerine oturduğunda…']],
+  [[20,''],[18,'Orman her yıl aynı yerde; sonbahar ise her yıl başka.'],[16,''],[16,'']]
+];
+
+/* ---------- Örnek görseller (tarayıcıda üretilen SVG) ---------- */
+function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function sampleURL(sc){
+  const r = rng(sc.seed * 9973 + 11), R = (a, b) => a + r() * (b - a), I = (a, b) => Math.round(R(a, b));
+  const pals = [['#f3c26b','#c8642a','#4f2710'],['#f0d58a','#b5651d','#3e2a14'],['#e9b44c','#9c3d1a','#2f2416'],['#f6d9a0','#d07a2d','#4a2f1a'],['#dfc27a','#8a6a2a','#2b2a17']];
+  const p = pals[sc.seed % pals.length];
+  const leaf = ['#d9822b','#c0451f','#e3b23c','#8f2d14','#b8860b','#6b7a2a','#e8c35a'];
+  const L = () => leaf[Math.floor(r() * leaf.length)];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>` +
+    `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset=".55" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>` +
+    `<radialGradient id="s"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>` +
+    `<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter><filter id="b2"><feGaussianBlur stdDeviation="3.5"/></filter></defs>` +
+    `<rect width="1600" height="900" fill="url(#g)"/>` +
+    `<circle cx="${I(300,1300)}" cy="${I(140,380)}" r="${I(320,540)}" fill="url(#s)"/>`;
+  if (sc.variant === 'macro') {
+    s += `<g filter="url(#b)">`;
+    for (let i = 0; i < 34; i++) s += `<circle cx="${I(0,1600)}" cy="${I(0,700)}" r="${I(30,120)}" fill="${L()}" opacity="${R(.18,.5).toFixed(2)}"/>`;
+    s += `</g><path d="M0 900V${I(640,700)}C400 ${I(600,680)} 1100 ${I(680,760)} 1600 ${I(620,700)}V900Z" fill="#1c1209"/>`;
+    for (let i = 0; i < 9; i++) {
+      const x = I(80, 1520), y = I(640, 840), w = I(70, 170), a = I(-60, 60), c = L();
+      s += `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="${w}" ry="${Math.round(w * .42)}" fill="${c}"/><path d="M${-w} 0H${w}" stroke="#3a1c0b" stroke-width="3" opacity=".55"/></g>`;
+    }
+    const mx = I(500, 1100), my = I(600, 680);
+    s += `<rect x="${mx - 16}" y="${my}" width="32" height="130" rx="14" fill="#efe2c8"/><path d="M${mx - 110} ${my + 8}C${mx - 90} ${my - 96} ${mx + 90} ${my - 96} ${mx + 110} ${my + 8}Z" fill="#a8431d"/>`;
+  } else {
+    s += `<g filter="url(#b2)" opacity=".5">`;
+    for (let i = 0; i < 16; i++) s += `<rect x="${I(0,1600)}" y="0" width="${I(12,30)}" height="900" fill="#3a2415"/>`;
+    s += `</g><g filter="url(#b2)">`;
+    for (let i = 0; i < 70; i++) s += `<circle cx="${I(0,1600)}" cy="${I(-40,430)}" r="${I(40,125)}" fill="${L()}" opacity="${R(.3,.7).toFixed(2)}"/>`;
+    s += `</g>`;
+    for (let i = 0; i < 4; i++) { const x = I(100, 1500); s += `<polygon points="${x},0 ${x + I(40,90)},0 ${x - I(260,420)},900 ${x - I(480,620)},900" fill="#fff8e0" opacity=".07"/>`; }
+    for (let i = 0; i < 5; i++) { const x = I(40, 1500), w = I(48, 112); s += `<path d="M${x} 0H${x + w}L${x + w + I(4,18)} 900H${x - I(4,18)}Z" fill="#1e130b"/>`; }
+    s += `<path d="M0 900V${I(740,790)}C420 ${I(700,770)} 1050 ${I(770,830)} 1600 ${I(730,790)}V900Z" fill="#1a110a"/>`;
+    for (let i = 0; i < 60; i++) s += `<ellipse cx="${I(0,1600)}" cy="${I(775,895)}" rx="${I(8,22)}" ry="${I(4,10)}" fill="${L()}" opacity="${R(.5,.95).toFixed(2)}" transform="rotate(${I(-40,40)} ${I(0,1600)} 830)"/>`;
+  }
+  s += `<text x="1572" y="878" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="22" letter-spacing="3" fill="#fff" opacity=".5">ÖRNEK SAHNE</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+}
+
+/* ---------- Durum ---------- */
+function defaultState(){
+  const sections = SECTION_NAMES.map((name, i) => ({ id: 's' + i, name }));
+  const scenes = []; let k = 0;
+  SAMPLES.forEach((list, si) => list.forEach(([dur, text, style]) => {
+    k++;
+    scenes.push({ id: uid(), sec: 's' + si, kind: 'sample', seed: k * 7 + si, variant: si === 2 ? 'macro' : 'forest',
+      name: 'Örnek ' + k, dur, text, style: style || 'alt', motion: k % 2 ? 'in' : 'out', fit: 'cover', sound: false });
+  }));
+  return { sections, scenes, vol: { nar: 1, amb: 0.35 }, ambLoop: true, narName: '', ambName: '' };
+}
+
+let state = defaultState();
+const urls = new Map();      // sahne id -> görsel adresi
+const els = new Map();       // sahne id -> sahnedeki <img>/<video>
+const elSrc = new WeakMap();
+let TL = [], total = 0, time = 0, playing = false, last = 0, curIdx = -1, capKey = '';
+let hasNar = false, hasAmb = false, recTimer = 0;
+
+const mediaEl = $('#media'), captionEl = $('#caption'), shadeEl = $('#shade'), outroEl = $('#outro'), blackEl = $('#black');
+const stageWrap = $('#stageWrap'), tlEl = $('#tl'), secsEl = $('#secs'), nar = $('#nar'), amb = $('#amb');
+const O = [1, 2, 3, 4].map(n => [...outroEl.querySelectorAll('.o' + n)]);
+
+/* ---------- Tarayıcı içi kayıt (IndexedDB) ---------- */
+let db = null;
+function openDB(){ return new Promise(res => { try { const r = indexedDB.open('mavi-kadraj-film', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null); } catch (e) { res(null); } }); }
+function idb(mode, fn){ return new Promise(res => { if (!db) return res(undefined); try { const tx = db.transaction('kv', mode); const rq = fn(tx.objectStore('kv')); tx.oncomplete = () => res(rq && rq.result); tx.onerror = tx.onabort = () => res(undefined); } catch (e) { res(undefined); } }); }
+const dbGet = k => idb('readonly', s => s.get(k));
+const dbPut = (k, v) => idb('readwrite', s => s.put(v, k));
+const dbDel = k => idb('readwrite', s => s.delete(k));
+let saveT = 0;
+function save(){ clearTimeout(saveT); saveT = setTimeout(() => dbPut('state', JSON.parse(JSON.stringify(state))), 300); }
+
+/* ---------- Zaman çizelgesi hesabı ---------- */
+const ordered = () => state.sections.flatMap(s => state.scenes.filter(x => x.sec === s.id));
+function buildTL(){
+  TL = []; let t = 0;
+  for (const sc of ordered()) { const d = Math.max(0.5, +sc.dur || 0.5); TL.push({ sc, start: t, dur: d }); t += d; }
+  total = t; if (time > total) time = total;
+}
+
+function syncEls(){
+  const ids = new Set(state.scenes.map(s => s.id));
+  for (const [id, el] of els) if (!ids.has(id)) { el.remove(); els.delete(id); }
+  for (const sc of state.scenes) {
+    const src = urls.get(sc.id), tag = sc.kind === 'video' ? 'VIDEO' : 'IMG';
+    let el = els.get(sc.id);
+    if (el && (el.tagName !== tag || elSrc.get(el) !== src)) { el.remove(); el = null; }
+    if (!el) {
+      el = document.createElement(tag);
+      if (tag === 'VIDEO') { el.muted = true; el.playsInline = true; el.preload = 'auto'; }
+      else { el.decoding = 'async'; el.alt = ''; }
+      el.className = 'm'; el.src = src; elSrc.set(el, src);
+      mediaEl.appendChild(el); els.set(sc.id, el);
+    }
+    el.style.objectFit = sc.fit === 'contain' ? 'contain' : 'cover';
+    if (tag === 'VIDEO') el.muted = !sc.sound;
+  }
+}
+
+/* ---------- Çizim ---------- */
+function place(el, e, lt, idx, op, z, active){
+  if (el.style.display !== 'block') el.style.display = 'block';
+  el.style.opacity = op; el.style.zIndex = z;
+  const p = clamp01(lt / (e.dur + FADE)), m = e.sc.motion;
+  const sc = m === 'in' ? 1 + ZOOM * p : m === 'out' ? 1 + ZOOM * (1 - p) : 1;
+  el.style.transformOrigin = ORIGINS[idx % ORIGINS.length];
+  el.style.transform = 'scale(' + sc.toFixed(5) + ')';
+  if (el.tagName === 'VIDEO' && active) {
+    const d = el.duration, known = isFinite(d) && d > 0;
+    const target = known ? Math.min(lt, Math.max(0, d - 0.05)) : lt;
+    if (playing) {
+      if (!known || lt < d - 0.05) {
+        if (el.paused) { if (Math.abs(el.currentTime - target) > 0.3) el.currentTime = target; el.play().catch(() => {}); }
+        else if (Math.abs(el.currentTime - target) > 0.5) el.currentTime = target;
+      }
+    } else {
+      if (!el.paused) el.pause();
+      if (el.readyState >= 1 && !el.seeking && Math.abs(el.currentTime - target) > 0.05) el.currentTime = target;
+    }
+  }
+}
+function rest(el, warm){
+  if (el.tagName === 'VIDEO' && !el.paused) el.pause();
+  if (warm) { if (el.style.display !== 'block') el.style.display = 'block'; el.style.opacity = 0; el.style.zIndex = 0; }
+  else if (el.style.display !== 'none') el.style.display = 'none';
+}
+function setOp(list, a){ for (const el of list) { el.style.opacity = a; el.style.transform = 'translateY(' + ((1 - a) * 1.2).toFixed(2) + 'cqw)'; } }
+
+function render(){
+  const t = time;
+  let i = TL.findIndex(e => t < e.start + e.dur); if (i < 0) i = TL.length - 1;
+  const cur = TL[i];
+  if (!cur) {
+    for (const el of els.values()) rest(el, false);
+    captionEl.style.opacity = 0; shadeEl.style.opacity = 0; outroEl.style.opacity = 0; blackEl.style.opacity = 0;
+    updateHead(-1, 0); return;
+  }
+  const lt = t - cur.start, X = Math.min(FADE, cur.dur / 2);
+  const prev = lt < X && i > 0 ? TL[i - 1] : null, next = TL[i + 1];
+  for (const [id, el] of els) {
+    if (id === cur.sc.id) place(el, cur, lt, i, smooth(lt / X), 2, true);
+    else if (prev && id === prev.sc.id) place(el, prev, prev.dur + lt, i - 1, 1, 1, false);
+    else rest(el, !!next && id === next.sc.id);
+  }
+
+  // kapanış
+  const ot = t - Math.max(0, total - OUTRO);
+  const oa = ot >= 0 ? smooth(ot / 1.5) : 0;
+  outroEl.style.opacity = oa;
+  if (oa > 0) { setOp(O[0], smooth((ot - 0.6) / 1.1)); setOp(O[1], smooth((ot - 1.3) / 1.2)); setOp(O[2], smooth((ot - 2.5) / 1.1)); setOp(O[3], smooth((ot - 3.2) / 1.1)); }
+  blackEl.style.opacity = smooth((t - (total - 0.8)) / 0.8);
+
+  // ekran yazısı
+  const text = (cur.sc.text || '').trim(), key = cur.sc.id + '|' + cur.sc.style + '|' + text;
+  if (key !== capKey) {
+    capKey = key; captionEl.className = cur.sc.style === 'baslik' ? 'baslik' : 'alt'; captionEl.textContent = '';
+    text.split('\n').forEach((line, n) => { const d = document.createElement('div'); d.className = n === 0 ? 'l1' : 'l2'; d.textContent = line; captionEl.appendChild(d); });
+  }
+  const ca = text ? smooth((lt - 0.7) / 0.9) * smooth((cur.dur - lt) / 0.9) * (1 - oa) : 0;
+  captionEl.style.opacity = ca;
+  shadeEl.style.opacity = cur.sc.style === 'baslik' ? ca * 0.6 : ca;
+  updateHead(i, t);
+}
+
+function updateHead(i, t){
+  headEl.style.left = (total ? t / total * 100 : 0) + '%';
+  const txt = fmt(t); if ($('#curTxt').textContent !== txt) $('#curTxt').textContent = txt;
+  if (i !== curIdx) {
+    curIdx = i;
+    secsEl.querySelectorAll('.row.now').forEach(r => r.classList.remove('now'));
+    const e = TL[i];
+    if (e) {
+      const row = secsEl.querySelector('.row[data-id="' + e.sc.id + '"]'); if (row) row.classList.add('now');
+      const sec = state.sections.find(s => s.id === e.sc.sec);
+      $('#whereTxt').textContent = '· ' + (sec ? sec.name : '') + ' — sahne ' + (i + 1) + '/' + TL.length;
+    } else $('#whereTxt').textContent = '';
+  }
+}
+
+/* ---------- Ses ---------- */
+function syncOne(a, has, t, vol, loop){
+  if (!has) return;
+  const d = a.duration; if (!isFinite(d) || d <= 0) return;
+  a.volume = clamp01(vol);
+  const target = loop ? t % d : t;
+  if (playing && t < total && target < d - 0.05) {
+    if (a.paused) { a.currentTime = target; a.play().catch(() => {}); }
+    else if (Math.abs(a.currentTime - target) > 0.35) a.currentTime = target;
+  } else if (!a.paused) a.pause();
+}
+function syncAudio(){
+  const t = time;
+  syncOne(nar, hasNar, t, state.vol.nar * smooth((total - t) / 1), false);
+  syncOne(amb, hasAmb, t, state.vol.amb * Math.min(smooth(t / 2), smooth((total - t) / 5)), state.ambLoop);
+}
+
+/* ---------- Oynatma ---------- */
+function setPlaying(p){
+  if (p && time >= total - 0.01) time = 0;
+  playing = p && total > 0; last = performance.now();
+  $('#playBtn').textContent = playing ? '❚❚ Duraklat' : '▶ Oynat';
+}
+function seek(t){ time = Math.max(0, Math.min(total, t)); }
+function tick(now){
+  if (playing) {
+    time += Math.min(0.5, (now - last) / 1000);
+    if (time >= total) { time = total; setPlaying(false); }
+  }
+  last = now; render(); syncAudio();
+  requestAnimationFrame(tick);
+}
+function toggleFS(){ if (document.fullscreenElement) document.exitFullscreen(); else stageWrap.requestFullscreen().catch(() => {}); }
+
+$('#playBtn').onclick = () => { clearTimeout(recTimer); setPlaying(!playing); };
+$('#fsBtn').onclick = toggleFS;
+$('#recBtn').onclick = () => {
+  clearTimeout(recTimer); setPlaying(false); seek(0);
+  if (!document.fullscreenElement) stageWrap.requestFullscreen().catch(() => {});
+  recTimer = setTimeout(() => setPlaying(true), 3000);
+};
+$('#stage').addEventListener('click', () => { clearTimeout(recTimer); setPlaying(!playing); });
+$('#stage').addEventListener('dblclick', toggleFS);
+document.addEventListener('keydown', e => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.code === 'Space') { e.preventDefault(); clearTimeout(recTimer); setPlaying(!playing); }
+  else if (e.code === 'ArrowLeft') { e.preventDefault(); seek(time - 5); }
+  else if (e.code === 'ArrowRight') { e.preventDefault(); seek(time + 5); }
+  else if (e.code === 'Home') { e.preventDefault(); seek(0); }
+  else if (e.code === 'KeyF') { e.preventDefault(); toggleFS(); }
+});
+// boşluk tuşu odaktaki düğmeyi ayrıca tetiklemesin
+document.addEventListener('keyup', e => { if (e.code === 'Space' && e.target.tagName === 'BUTTON') e.preventDefault(); });
+
+// zaman çizelgesinde tıklama / sürükleme
+const headEl = document.createElement('div'); headEl.className = 'head';
+let dragging = false;
+const tlSeek = e => { const r = tlEl.getBoundingClientRect(); seek(clamp01((e.clientX - r.left) / r.width) * total); };
+tlEl.addEventListener('pointerdown', e => { dragging = true; tlEl.setPointerCapture(e.pointerId); tlSeek(e); });
+tlEl.addEventListener('pointermove', e => { if (dragging) tlSeek(e); });
+tlEl.addEventListener('pointerup', () => { dragging = false; });
+tlEl.addEventListener('pointercancel', () => { dragging = false; });
+
+/* ---------- Arayüz ---------- */
+function updateTotals(){
+  $('#totalTxt').textContent = fmt(total); $('#durTxt').textContent = fmt(total);
+  const diff = Math.round(total - TARGET);
+  $('#targetTxt').textContent = '· hedef ~' + fmt(TARGET) + (diff ? ' (' + (diff > 0 ? '+' : '−') + Math.abs(diff) + ' sn)' : '');
+  let html = '';
+  state.sections.forEach((s, i) => {
+    const list = state.scenes.filter(x => x.sec === s.id);
+    const d = list.reduce((a, x) => a + Math.max(0.5, +x.dur || 0.5), 0);
+    const lab = secsEl.querySelector('[data-secd="' + s.id + '"]');
+    if (lab) lab.textContent = fmt(d) + ' · ' + list.length + ' sahne';
+    if (d > 0 && total > 0) html += '<div class="seg" style="width:' + (d / total * 100) + '%;background:' + COLORS[i % COLORS.length] + '">' + esc(s.name) + '</div>';
+  });
+  if (total > 0) {
+    TL.forEach((e, i) => { if (i) html += '<div class="tick" style="left:' + (e.start / total * 100) + '%"></div>'; });
+    html += '<div class="out" style="width:' + (Math.min(OUTRO, total) / total * 100) + '%"></div>';
+  }
+  tlEl.innerHTML = html; tlEl.appendChild(headEl);
+}
+
+function renderEditor(){
+  let n = 0, html = '';
+  state.sections.forEach((s, si) => {
+    const list = state.scenes.filter(x => x.sec === s.id);
+    html += '<div class="sec" data-sec="' + s.id + '"><div class="sec-h"><span class="dot" style="background:' + COLORS[si % COLORS.length] + '"></span>' +
+      '<input class="sec-name" data-act="secname" value="' + esc(s.name) + '" aria-label="Bölüm adı">' +
+      '<span class="sec-d" data-secd="' + s.id + '"></span>' +
+      '<label class="btn"><input type="file" multiple accept="image/*,video/*" hidden data-act="add">+ Fotoğraf / video ekle</label></div>';
+    if (!list.length) html += '<div class="empty">Bu bölümde sahne yok. Fotoğraf veya kısa video ekle.</div>';
+    for (const sc of list) {
+      n++;
+      const u = esc(urls.get(sc.id) || '');
+      const sel = (f, opts) => '<select data-f="' + f + '">' + opts.map(([v, l]) => '<option value="' + v + '"' + (sc[f] === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+      html += '<div class="row" data-id="' + sc.id + '">' +
+        '<button class="thumb" data-act="goto" title="Bu sahneye git">' +
+          (sc.kind === 'video' ? '<video src="' + u + '#t=0.5" muted preload="metadata"></video>' : '<img src="' + u + '" loading="lazy" alt="">') +
+          '<span class="no">' + n + (sc.kind === 'video' ? ' ▶' : '') + '</span></button>' +
+        '<div><textarea data-f="text" rows="2" placeholder="Ekran yazısı — boş bırakılırsa sahne yazısız oynar">' + esc(sc.text) + '</textarea>' +
+          '<div class="opts"><label>Süre <input type="number" data-f="dur" min="0.5" step="0.5" value="' + sc.dur + '"> sn</label>' +
+          sel('style', [['alt', 'Alt yazı'], ['baslik', 'Başlık (ortada)']]) +
+          sel('motion', [['in', 'Yakınlaş'], ['out', 'Uzaklaş'], ['none', 'Sabit']]) +
+          sel('fit', [['cover', 'Kadrajı doldur'], ['contain', 'Tamamını göster']]) +
+          (sc.kind === 'video' ? '<label><input type="checkbox" data-f="sound"' + (sc.sound ? ' checked' : '') + '> Video sesi</label>' : '') +
+          '<span class="fname" title="' + esc(sc.name) + '">' + esc(sc.name) + '</span></div></div>' +
+        '<div class="side"><button data-act="up" title="Yukarı taşı">↑</button><button data-act="down" title="Aşağı taşı">↓</button>' +
+          '<label class="btn" title="Görseli değiştir (yazı ve süre korunur)"><input type="file" accept="image/*,video/*" hidden data-act="replace">⇄</label>' +
+          '<button class="x" data-act="del" title="Sahneyi sil">✕</button></div></div>';
+    }
+    html += '</div>';
+  });
+  secsEl.innerHTML = html; curIdx = -1;
+}
+
+function refreshAll(){ buildTL(); syncEls(); renderEditor(); updateTotals(); save(); }
+
+const kindOf = f => f.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name) ? 'video' : f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name) ? 'image' : null;
+function setMedia(sc, file, kind, keepDur){
+  const old = urls.get(sc.id); if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+  const url = URL.createObjectURL(file);
+  urls.set(sc.id, url); sc.kind = kind; sc.name = file.name; delete sc.seed; delete sc.variant;
+  if (kind === 'video') { sc.motion = 'none'; }
+  dbPut('m:' + sc.id, file);
+  if (kind === 'video' && !keepDur) {
+    const v = document.createElement('video'); v.preload = 'metadata';
+    v.onloadedmetadata = () => { if (isFinite(v.duration) && v.duration > 0) { sc.dur = Math.max(1, Math.round(v.duration * 10) / 10); const inp = secsEl.querySelector('.row[data-id="' + sc.id + '"] [data-f="dur"]'); if (inp) inp.value = sc.dur; buildTL(); updateTotals(); save(); } v.removeAttribute('src'); v.load(); };
+    v.src = url;
+  }
+}
+function addFiles(secId, files){
+  let skipped = 0, c = state.scenes.length;
+  for (const f of files) {
+    const kind = kindOf(f); if (!kind) { skipped++; continue; }
+    const sc = { id: uid(), sec: secId, kind, name: f.name, dur: kind === 'video' ? 10 : 8, text: '', style: 'alt', motion: c++ % 2 ? 'out' : 'in', fit: 'cover', sound: false };
+    state.scenes.push(sc); setMedia(sc, f, kind, false);
+  }
+  refreshAll();
+  if (skipped) alert(skipped + ' dosya eklenemedi: yalnızca tarayıcının açabildiği fotoğraf ve videolar desteklenir (JPG, PNG, WebP, MP4, WebM…). RAW/HEIC dosyaları önce JPG olarak dışa aktar.');
+}
+function removeScene(sc){
+  const u = urls.get(sc.id); if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
+  urls.delete(sc.id); dbDel('m:' + sc.id);
+  state.scenes.splice(state.scenes.indexOf(sc), 1);
+}
+function move(sc, dir){
+  const A = state.scenes, same = A.filter(x => x.sec === sc.sec), k = same.indexOf(sc), other = same[k + dir];
+  if (other) { const i = A.indexOf(sc), j = A.indexOf(other); A[i] = other; A[j] = sc; }
+  else {
+    const si = state.sections.findIndex(s => s.id === sc.sec) + dir; if (si < 0 || si >= state.sections.length) return;
+    A.splice(A.indexOf(sc), 1); sc.sec = state.sections[si].id;
+    if (dir < 0) A.push(sc); else A.unshift(sc);
+  }
+  refreshAll();
+}
+const sceneOf = el => { const row = el.closest('.row'); return row && state.scenes.find(s => s.id === row.dataset.id); };
+
+secsEl.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.act === 'secname') { const s = state.sections.find(x => x.id === t.closest('.sec').dataset.sec); s.name = t.value; updateTotals(); curIdx = -1; save(); return; }
+  const f = t.dataset.f, sc = f && sceneOf(t); if (!sc) return;
+  if (f === 'dur') { const v = parseFloat(t.value); if (!(v >= 0.5)) return; sc.dur = v; buildTL(); updateTotals(); }
+  else if (f === 'sound') { sc.sound = t.checked; syncEls(); }
+  else { sc[f] = t.value; if (f === 'fit') syncEls(); }
+  save();
+});
+secsEl.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type === 'file' && t.files.length) {
+    if (t.dataset.act === 'add') addFiles(t.closest('.sec').dataset.sec, [...t.files]);
+    else if (t.dataset.act === 'replace') { const sc = sceneOf(t), f = t.files[0], kind = kindOf(f); if (sc && kind) { setMedia(sc, f, kind, false); refreshAll(); } else if (!kind) alert('Bu dosya türü desteklenmiyor.'); }
+    t.value = '';
+  } else if (t.dataset.f === 'dur') { const sc = sceneOf(t); if (sc) t.value = sc.dur; }
+});
+secsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.tagName !== 'BUTTON') return;
+  const sc = sceneOf(b); if (!sc) return;
+  const act = b.dataset.act;
+  if (act === 'goto') { const en = TL.find(x => x.sc === sc); if (en) seek(en.start + 0.01); }
+  else if (act === 'up') move(sc, -1);
+  else if (act === 'down') move(sc, 1);
+  else if (act === 'del') { removeScene(sc); refreshAll(); }
+});
+
+$('#clearSamples').onclick = () => {
+  const list = state.scenes.filter(s => s.kind === 'sample'); if (!list.length) return;
+  if (!confirm(list.length + ' örnek sahne kaldırılsın mı? Kendi eklediğin sahneler korunur.')) return;
+  list.forEach(removeScene); refreshAll();
+};
+$('#resetBtn').onclick = async () => {
+  if (!confirm('Tüm sahneler, yazılar ve ses dosyaları silinip örnek projeye dönülsün mü?')) return;
+  setPlaying(false);
+  for (const sc of [...state.scenes]) removeScene(sc);
+  setAudio('nar', null); setAudio('amb', null);
+  state = defaultState(); state.scenes.forEach(sc => urls.set(sc.id, sampleURL(sc)));
+  time = 0; capKey = ''; refreshAll(); audioUI();
+};
+
+/* ---------- Ses dosyaları ---------- */
+function setAudio(which, file, restoring){
+  const a = which === 'nar' ? nar : amb;
+  if (a.src && a.src.startsWith('blob:')) URL.revokeObjectURL(a.src);
+  a.pause();
+  if (file) { a.src = URL.createObjectURL(file); if (!restoring) { state[which + 'Name'] = file.name; dbPut('a:' + which, file); } }
+  else { a.removeAttribute('src'); a.load(); state[which + 'Name'] = ''; dbDel('a:' + which); }
+  if (which === 'nar') hasNar = !!file; else hasAmb = !!file;
+  if (!restoring) { save(); audioUI(); }
+}
+function audioUI(){
+  $('#narName').textContent = state.narName || 'Dosya yok'; $('#ambName').textContent = state.ambName || 'Dosya yok';
+  $('#narVol').value = Math.round(state.vol.nar * 100); $('#ambVol').value = Math.round(state.vol.amb * 100);
+  $('#narOut').textContent = '%' + Math.round(state.vol.nar * 100); $('#ambOut').textContent = '%' + Math.round(state.vol.amb * 100);
+  $('#ambLoop').checked = !!state.ambLoop;
+}
+$('#narFile').onchange = e => { if (e.target.files[0]) setAudio('nar', e.target.files[0]); e.target.value = ''; };
+$('#ambFile').onchange = e => { if (e.target.files[0]) setAudio('amb', e.target.files[0]); e.target.value = ''; };
+$('#narDel').onclick = () => setAudio('nar', null);
+$('#ambDel').onclick = () => setAudio('amb', null);
+$('#narVol').oninput = e => { state.vol.nar = e.target.value / 100; audioUI(); save(); };
+$('#ambVol').oninput = e => { state.vol.amb = e.target.value / 100; audioUI(); save(); };
+$('#ambLoop').onchange = e => { state.ambLoop = e.target.checked; save(); };
+
+/* ---------- Başlat ---------- */
+(async function init(){
+  // önce örnek projeyi göster; kayıt deposu yanıt vermezse sayfa yine çalışır
+  state.scenes.forEach(sc => urls.set(sc.id, sampleURL(sc)));
+  buildTL(); syncEls(); renderEditor(); updateTotals(); audioUI();
+  last = performance.now(); requestAnimationFrame(tick);
+  db = await Promise.race([openDB(), new Promise(r => setTimeout(() => r(null), 2500))]);
+  const saved = await dbGet('state');
+  if (saved && Array.isArray(saved.sections) && Array.isArray(saved.scenes)) {
+    state = Object.assign(defaultState(), saved);
+    const keep = [];
+    for (const sc of state.scenes) {
+      if (sc.kind === 'sample') { urls.set(sc.id, sampleURL(sc)); keep.push(sc); }
+      else { const b = await dbGet('m:' + sc.id); if (b) { urls.set(sc.id, URL.createObjectURL(b)); keep.push(sc); } }
+    }
+    state.scenes = keep;
+    for (const w of ['nar', 'amb']) { const b = await dbGet('a:' + w); if (b) setAudio(w, b, true); else state[w + 'Name'] = ''; }
+    refreshAll(); audioUI();
+  }
+  const q = parseFloat(new URLSearchParams(location.search).get('t')); if (q > 0) seek(q);   // index.html?t=415 → o saniyeden aç
+})();
+})();
+</script>
+</body>
+</html>
