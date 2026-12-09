@@ -1,0 +1,2 @@
+# Paketlenmiş derlemenin SHA-256 değeri testte denetlenir; satır sonları değiştirilmemeli.
+vendor/mediabunny-mp4.min.js -text

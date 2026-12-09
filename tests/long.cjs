@@ -20,7 +20,7 @@ const log=m=>console.log(new Date().toLocaleTimeString('tr-TR'),m);
  await p.locator('.scene-card').nth(0).click();await p.locator('[data-tool="look"]').click();await p.locator('[data-look="dogal-sinema"]').click();
  for(const [k,v] of [['fGrain',20],['fVig',20]])await p.locator(`[data-field="${k}"]`).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},String(v));
  await p.locator('[data-lookop="apply"]').click();
- assert.equal(await p.locator('#totalTime').textContent(),'04:00 / 04:00');
+ assert.equal(await p.locator('#totalTime').textContent(),'04:00 / 10:00');
  // akan daktilo şiiri: 4 dakikaya yayılmış, 60 satır
  await p.locator('[data-tool="text"]').click();await p.locator('[data-addtext="video"]').click();
  await p.locator('[data-field="text"]').fill(Array.from({length:60},(_,i)=>`Satır ${String(i+1).padStart(2,'0')} · şiir, ışık ve zaman`).join('\n'));await p.locator('[data-field="textPosition"]').selectOption('bottom');

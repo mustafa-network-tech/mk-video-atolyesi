@@ -4,6 +4,17 @@
 
 Tarayıcı kayıtları kullandığınız adrese ve tarayıcı profiline bağlıdır. Eski kayıtları görmek için öncekiyle aynı adres ve profili kullanın. Başka tarayıcıya geçerken `.mavikadraj` yedeğini kullanın.
 
+## Video biçimi: Mobil veya Masaüstü
+
+Önizlemenin üstündeki düğmelerle her proje için biçim seçilir:
+
+- **Mobil · 9:16 dikey** (1080 × 1920): TikTok, Reels, Shorts, WhatsApp durum.
+- **Masaüstü · 16:9 yatay** (1920 × 1080): YouTube, bilgisayar, televizyon.
+
+Biçim projeyle kaydedilir, geri alınabilir ve istendiğinde değiştirilebilir. Değiştirince fotoğraf/video yeni kareye yeniden oturur; yazıların yüzde konumu korunur (üst/orta/alt hazır konumları yeni kareye göre yeniden hesaplanır). Yatayda sinema bandı oranları 2.39:1, 2:1 ve 1.85:1'dir. Yatay önizlemede oynatma düğmeleri görüntünün altına iner.
+
+Tipik kullanım: Masaüstü'nü seç → **Video sahnesi** ile kendi videonu ekle → **Ses → Kayda başla** ile seslendirmeyi videoyu izleyerek yap (ya da hazır ses dosyası ekle) → **Videoyu İndir** ile 4K olarak sesli kaydet.
+
 ## Düzenleme
 
 - **Yeni Proje** boş açılır. Normal açılışta son otomatik kayıt varsa geri yüklenir.
@@ -44,9 +55,13 @@ Değişiklikten kısa süre sonra otomatik kayıt yapılır; durum satırında *
 
 ## Video çıktısı
 
-Çıktı 9:16 ve 30 kare/sn'dir; **Full HD (1080 × 1920)** ya da **4K (2160 × 3840)** seçilir. 4K'da fotoğraf, yazı ve efektler doğrudan hedef çözünürlükte çizilir (Full HD üretilip büyütülmez) ve kaynak fotoğrafın özgün dosyası kullanılır; H.264 seviyesi çözünürlüğe göre seçilir (4K = Seviye 5.1) ve cihaz desteği dışa aktarmadan önce denetlenir; desteklenmezse mesaj çıkar ve Full HD seçilir. Dışa aktarma penceresi tahmini dosya boyutunu ve kaynak fotoğraf ayrıntısının yetersiz kaldığı sahneleri gösterir. Toplam süre **10–240 saniye** olmalıdır. Tek sahne daha kısa olabilir; düzenleme ve eski proje açma bu sınırla kısıtlanmaz. Süre dışarıdaysa yalnızca dışa aktarma engellenir; eksik/fazla süre belirtilir.
+Çıktı projenin biçiminde (9:16 ya da 16:9) ve 30 kare/sn'dir. Çözünürlük: **Full HD** (1080 × 1920 / 1920 × 1080), **4K** (2160 × 3840 / 3840 × 2160) ya da **8K** (4320 × 7680 / 7680 × 4320). 4K'da fotoğraf, yazı ve efektler doğrudan hedef çözünürlükte çizilir (Full HD üretilip büyütülmez) ve kaynak fotoğrafın özgün dosyası kullanılır; H.264 seviyesi çözünürlüğe göre seçilir (4K = Seviye 5.1) ve cihaz desteği dışa aktarmadan önce denetlenir; desteklenmezse mesaj çıkar ve Full HD seçilir. Dışa aktarma penceresi tahmini dosya boyutunu ve kaynak fotoğraf ayrıntısının yetersiz kaldığı sahneleri gösterir. Toplam süre **10 saniye – 10 dakika** (600 sn) olmalıdır. Tek sahne daha kısa olabilir; düzenleme ve eski proje açma bu sınırla kısıtlanmaz. Süre dışarıdaysa yalnızca dışa aktarma engellenir; eksik/fazla süre belirtilir.
 
 MP4, yerel WebCodecs ve paketlenmiş Mediabunny ile kare kare üretilir: H.264 görüntü, ses varsa AAC-LC 48 kHz stereo ve klasik MP4 yapısı. Kodlayıcı önceden denenir; üretilen dosyanın codec'i, süreleri, kare hızı ve kutu yapısı indirmeden önce baytlardan denetlenir. Uygun olmayan veya yarım çıktı indirilmez. İlerleme ve iptal vardır.
+
+**8K** yalnızca **AV1** codec'iyle üretilebilir: Chrome/Edge'in H.264 kodlayıcıları 8K'yı desteklemiyor (bu bilgisayarda ölçüldü). AV1 dosyalarını YouTube ve güncel bilgisayarlar oynatır; bazı telefonlar ve WhatsApp açamayabilir. 8K yazılımla kodlanır ve yavaştır (bu bilgisayarda yaklaşık 3 kare/sn: 10 dakikalık video ≈ 1,5 saat). Cihaz 8K'yı kodlayamıyorsa pencere bunu söyler ve 4K'ya geçer. Paylaşım için en uyumlu yüksek çözünürlük 4K'dır (H.264). Pencerede tahmini dosya boyutu ve tahmini işlem süresi, üretim sırasında da kalan süre gösterilir.
+
+**Büyük dosyalar doğrudan diske yazılır:** Chrome ve Edge'de Kaydet penceresinde seçilen dosyaya video üretilirken parça parça yazılır; bellekte tutulmaz (10 dakikalık 4K ≈ 1,5 GB, 8K ≈ 3,8 GB). Dizin kutusu (moov) yine dosyanın başındadır (yeri önceden ayrılır), dosya telefon uyumlu klasik MP4 olarak kalır. Bitince dosya diskte denetlenir; denetimden geçmezse silinir. İptal ya da hata olursa seçilen dosyaya dokunulmaz. Kaydet penceresi olmayan tarayıcılarda (ör. telefonda) video bellekte üretilir; tahmini boyut 1,8 GB'ı aşıyorsa başlamadan uyarılır.
 
 Videoyu İndir penceresinde **Dosya adı** yazılabilir; boş bırakılırsa dosya `Mavi Kadraj.mp4` olarak adlandırılır. Chrome ve Edge'de oluşturma başlamadan önce Windows'un Kaydet penceresi açılır ve klasörü seçersiniz; başka tarayıcılarda dosya indirme klasörüne iner.
 
@@ -67,6 +82,7 @@ Testler Windows'taki kurulu Chrome'u kullanır. Test görselleri ve sesleri yoks
 - `npm run test:looks`: görünümler, film efektleri, yazının etkilenmemesi, sinema bantları, önizleme-video eşliği, 4K dışa aktarma (ağır).
 - `node tests/quality.cjs [fhd|4k]`: veri hızı ölçümü (npm test'e dahil değil; önce `python tests/fixtures2.py`).
 - `npm run test:voice`: sahte mikrofonla kayıt, ses iyileştirme, dışa aktarma ve yeniden açma.
+- `npm run test:formats`: Mobil/Masaüstü geçişi ve geri alma, yatay yazı ve sinema bandı yerleşimi, yeniden açılınca biçim, 10 dakika sınırı, dosyaya doğrudan yazılan yatay Full HD, 8K AV1 (`--no8k` ile atlanır; yaklaşık 2 dk) ve Kaydet penceresi olmadan yatay 4K.
 - `npm run test:long`: 4 dakikalık Full HD (`node tests/long.cjs fhd`) ve 4K (`node tests/long.cjs 4k`) denemesi (ağır).
 - `npm run test:save`: dosya adı temizleme, boşsa `Mavi Kadraj`, taklit Kaydet penceresi, iptal ve indirme yedeği.
 - `npm run test:export`: 10 saniyelik sesli/sessiz MP4, önizleme eşliği, kareler, ses işaretleri, iptal, kodlayıcı hatası ve WebM yedeği.

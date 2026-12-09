@@ -11,7 +11,7 @@ const root=path.resolve(__dirname,'..'),dir=path.join(root,'test-results'),base=
   await p.waitForFunction(()=>[...document.fonts].every(x=>x.status==='loaded'));
   // --- İki başlık sahnesi, her biri 10 sn ---
   for(let i=0;i<2;i++){await p.locator('#addScene').click();await p.locator('#addMenu [data-add="title"]').click();await p.locator('[data-tab="visual"]').click();await p.locator('[data-field="dur"]').fill('10');}
-  assert.equal(await p.locator('#totalTime').textContent(),'00:20 / 04:00');
+  assert.equal(await p.locator('#totalTime').textContent(),'00:20 / 10:00');
   const at=t=>p.evaluate(t=>{const s=document.querySelector('#scrubber');s.value=t;s.dispatchEvent(new Event('input',{bubbles:true}));},t);
   const band=async(y0,y1)=>p.locator('#preview').evaluate((c,[y0,y1])=>{const d=c.getContext('2d').getImageData(0,y0,1080,y1-y0).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>235&&d[i+1]>235&&d[i+2]>235)n++;return n;},[y0,y1]);
   const BOTTOM=[1500,1650],MIDDLE=[900,1020],TOP=[300,400];

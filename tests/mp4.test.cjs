@@ -9,5 +9,5 @@ test('Original two-minute file is rejected for structural/timing faults',()=>{
 });
 test('Local MP4 bundle matches documented immutable version and license',()=>{
  const {createHash}=require('node:crypto'),vendor=path.resolve(__dirname,'../vendor');
- assert.equal(createHash('sha256').update(fs.readFileSync(path.join(vendor,'mediabunny-mp4.min.js'))).digest('hex'),'232ee69d7d21079b4988c2f642ef2e77e70918f5bade5ff44a60ee785b35bd57');assert.match(fs.readFileSync(path.join(vendor,'mediabunny-LICENSE.txt'),'utf8'),/Mozilla Public License/);
+ assert.equal(createHash('sha256').update(fs.readFileSync(path.join(vendor,'mediabunny-mp4.min.js'))).digest('hex'),'0e14308e1da6306eb353f600e3704f1b7b48d09859ea4799ec222f955c7d64b5');assert.match(fs.readFileSync(path.join(vendor,'mediabunny-LICENSE.txt'),'utf8'),/Mozilla Public License/);
 });

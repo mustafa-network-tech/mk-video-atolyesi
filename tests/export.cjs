@@ -70,17 +70,17 @@ async function main() {
   assert.equal(await page.locator('#startExport').isDisabled(), true); await closeExport();
   await setDuration(0, 10); await openExport();
   assert.equal(await page.locator('#startExport').isDisabled(), false); await closeExport();
-  await setDuration(0, 240); await openExport();
+  await setDuration(0, 600); await openExport();
   assert.equal(await page.locator('#startExport').isDisabled(), false); await closeExport();
   await addPhoto(2, 0.1);
-  assert.equal(await page.locator('#totalTime').textContent(), '04:00,1 / 04:00');
+  assert.equal(await page.locator('#totalTime').textContent(), '10:00,1 / 10:00');
   await openExport();
-  assert.match(await page.locator('#exportStatus').textContent(), /en fazla 4 dakika olabilir\. Şu an 04:00,1; 0,1 saniye kısaltın/);
+  assert.match(await page.locator('#exportStatus').textContent(), /en fazla 10 dakika olabilir\. Şu an 10:00,1; 0,1 saniye kısaltın/);
   assert.equal(await page.locator('#startExport').isDisabled(), true); await closeExport();
   await setDuration(1, 12); await openExport();
-  assert.match(await page.locator('#exportStatus').textContent(), /Şu an 04:12; 12 saniye kısaltın/); await closeExport();
-  assert.match(await page.locator('.timeline-footer').textContent(), /10 sn – 4 dk/);
-  pass('P0-10 · 9,9 ve 240,1 saniye açıklayıcı mesajla engellenir; 10,0 ve 240,0 kabul edilir; tek sahne 0,1 saniye olabilir');
+  assert.match(await page.locator('#exportStatus').textContent(), /Şu an 10:12; 12 saniye kısaltın/); await closeExport();
+  assert.match(await page.locator('.timeline-footer').textContent(), /10 sn – 10 dk/);
+  pass('P0-10 · 9,9 ve 600,1 saniye açıklayıcı mesajla engellenir; 10,0 ve 600,0 kabul edilir; tek sahne 0,1 saniye olabilir');
 
   // ---------- Proje A: 10 saniye, dört fotoğraf ----------
   await page.locator('#newProject').click();
@@ -90,7 +90,7 @@ async function main() {
     await page.locator('[data-tab="visual"]').click(); await page.locator('[data-field="motion"]').selectOption(motion); await page.locator('[data-field="entry"]').selectOption(entry);
     await page.locator('[data-tab="text"]').click(); await page.locator('.subtab[data-sub="text"]').click(); await page.locator('[data-addtext="video"]').click(); await page.locator('[data-field="text"]').fill(`Sahne ${n} · Çığ, şüphe, ışık`); await page.locator('[data-field="textPosition"]').selectOption(position); await page.locator('.subtab[data-sub="time"]').click(); await page.locator('[data-field="textDur"]').fill(String(seconds));
   }
-  assert.equal(await page.locator('#totalTime').textContent(), '00:10 / 04:00');
+  assert.equal(await page.locator('#totalTime').textContent(), '00:10 / 10:00');
   await page.locator('#projectName').fill('On Saniye · Test');
 
   // ---------- P0-03: cihaz yetenek denetimi ----------
