@@ -13,7 +13,8 @@
     "test:clipboard": "node tests/clipboard.cjs",
     "test:looks": "node tests/looks.cjs",
     "test:voice": "node tests/voice.cjs",
-    "test:long": "node tests/long.cjs"
+    "test:long": "node tests/long.cjs",
+    "test:formats": "node tests/formats.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0"

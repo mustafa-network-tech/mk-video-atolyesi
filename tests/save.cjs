@@ -11,9 +11,15 @@ const base='http://127.0.0.1:4173';
     if(!window.__real)window.showSaveFilePicker=async opts=>{
       window.__picks.push(opts);
       if(window.__abort){const e=new Error('iptal');e.name='AbortError';throw e;}
-      const chunks=[],h={name:window.__rename||opts.suggestedName,
-        async getFile(){return {size:chunks.reduce((a,c)=>a+c.size,0)};},
-        async createWritable(){return {async write(blob){chunks.push(blob);},async close(){const all=new Blob(chunks);window.__saves.push({name:h.name,size:all.size,head:Array.from(new Uint8Array(await all.slice(0,12).arrayBuffer()))});}};},
+      // Gerçek FileSystemWritableFileStream gibi: WritableStream; Blob ya da konumlu {type:'write', position, data} yazımı; close ile kaydedilir.
+      let file=new Uint8Array(0);const h={name:window.__rename||opts.suggestedName,
+        async getFile(){return new File([file],h.name,{type:'video/mp4'});},
+        async createWritable(){
+          let data=new Uint8Array(1<<16),len=0;const put=(d,pos)=>{if(pos+d.length>data.length){let c=data.length;while(c<pos+d.length)c*=2;const n=new Uint8Array(c);n.set(data.subarray(0,len));data=n;}data.set(d,pos);len=Math.max(len,pos+d.length);};
+          const ws=new WritableStream({async write(c){if(c instanceof Blob)put(new Uint8Array(await c.arrayBuffer()),len);else put(c.data instanceof Uint8Array?c.data:new Uint8Array(c.data),c.position??len);},
+            close(){file=data.slice(0,len);window.__saves.push({name:h.name,size:len,head:Array.from(file.slice(0,12))});}});
+          ws.write=async x=>{const w=ws.getWriter();try{await w.write(x);}finally{w.releaseLock();}};
+          return ws;},
         async remove(){window.__removed++;}};
       return h;
     };

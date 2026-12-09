@@ -1,6 +1,25 @@
 # Mavi Kadraj Video Atölyesi — Yapılacaklar
 
-**Son güncelleme:** 2026-11-12 · **Durum:** MP4 hattı (kare kare üretim, AAC karışımı, denetim, iptal/hata) kodda var ve `npm test` ile doğrulandı (2026-11-12'de yeniden çalıştırıldı, hepsi geçti). Ana editörde P1-01 ve P1-02 uygulandı. P0'da 4 dakikalık testler, video klip doğruluğu, kalite/bellek ölçümleri ve gerçek cihaz işleri açık. P1-03 ve P1-04'e henüz başlanmadı.
+**Son güncelleme:** 2026-12-09 · **Durum:** MP4 hattı (kare kare üretim, AAC karışımı, denetim, iptal/hata) kodda var ve `npm test` ile doğrulandı (2026-11-12'de yeniden çalıştırıldı, hepsi geçti). Ana editörde P1-01 ve P1-02 uygulandı. P0'da 4 dakikalık testler, video klip doğruluğu, kalite/bellek ölçümleri ve gerçek cihaz işleri açık. P1-03 ve P1-04'e henüz başlanmadı.
+
+### Görev (2026-12-09): Masaüstü (16:9) biçimi, 10 dakika, 8K ve büyük dosyaların diske yazılması
+
+**Kullanıcı isteği:** Editör yalnızca dikey (mobil) ve 4 dakikaydı. Kendi videosunu yükleyip üzerine seslendirme yapıp yüksek çözünürlükte (4K, mümkünse 8K) sesli indirmek istiyor; CapCut yerine bu program kullanılacak.
+
+**Yapıldı:**
+- **Biçim seçimi** (önizleme başlığı): Mobil 9:16 (1080 × 1920) / Masaüstü 16:9 (1920 × 1080). Proje alanı `state.format`; eski projeler 9:16 açılır. Geri alınabilir. Tüm çizim kodu sabit 1080/1920 yerine `W`/`H` kullanır (kısa kenar her zaman 1080). Yazı satırı en çok `min(W-140, 1500)`. Yatayda sinema bantları 2.39:1 / 2:1 / 1.85:1. Yatay önizlemede düğmeler alta iner, önizleme sütunu genişler.
+- **Süre sınırı 10 dakika** (`MAX_TOTAL=600`); mikrofon kaydının üst sınırı da 10 dk.
+- **Çözünürlük:** Full HD, 4K (H.264 Main 5.1) ve **8K (AV1)**. Ölçüm (bu bilgisayar, Chrome): 8K için H.264 ve HEVC kodlayıcısı yok (hiçbir seviye/donanım seçeneğiyle); yalnızca AV1 yazılım kodlayıcısı var, ≈ 3,3 kare/sn (10 dk ≈ 1,5 saat). 4K H.264 ≈ 15 kare/sn. Cihaz 8K'yı desteklemezse 4K'ya, 4K'yı desteklemezse Full HD'ye düşülür. Dışa aktarmada renk işlemi hedef uzun kenarda yapılır (8K'da 4096 sınırı kalktı; bellek için önbellek 2 görüntü).
+- **Diske doğrudan yazım:** Kaydet penceresi olan tarayıcıda MP4, Mediabunny `StreamTarget` ile seçilen dosyaya parça parça yazılır; `fastStart: 'reserve'` ile moov yine baştadır. Mediabunny derlemesine `StreamTarget` eklendi (aynı 1.65.2 sürümü; yeni SHA-256 vendor/README.md'de). `Mp4Check.inspectFile` dosyanın yalnızca dizinini ve ilk 64 MB görüntü verisini okuyarak denetler. Denetimden geçmeyen dosya silinir; iptal/hatada seçilen dosyaya dokunulmaz. Kaydet penceresi yoksa bellek yolu sürer; tahmini boyut > 1,8 GB ise başlamadan engellenir.
+- Dışa aktarma penceresi tahmini işlem süresi, üretim sırasında kalan süre gösterir.
+- Test: `tests/formats.cjs` (`npm run test:formats`).
+
+**Açık / sınırlar:**
+- 10 dakikalık 4K ve 8K tam uzunlukta denenmedi (yalnızca 10 sn'lik örnekler); süre ve bellek tahminidir.
+- Uzun ve büyük **video klip** sahnelerinde klibin kendi sesi tüm dosya belleğe okunarak çözülür; çok GB'lık bir klipte bu başarısız olabilir (uygulama "klip sessiz işlensin mi?" diye sorar). Seslendirme ve müzik etkilenmez.
+- Video klipler kare kare `<video>` konumlandırmasıyla okunur; 10 dk'lık 4K kaynakta bu dışa aktarmayı yavaşlatabilir (ölçülmedi).
+- AV1 (8K) dosyaları bazı telefonlarda ve WhatsApp'ta açılmayabilir; gerçek cihazda denenmedi.
+- `tests/mp4.test.cjs` içindeki ilk test depoda olmayan `test-results/two-minute.mp4` dosyasını ister; bu yüzden `npm test` ilk adımda durur (önceden de böyleydi).
 
 ### Yön değişikliği (2026-11-12): görsel kalite ve zengin yazı/geçiş
 
